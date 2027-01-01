@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080D19">
+
+<title>VIRAJ KHANNA | Cricket Analysis</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --gold: #E9C77B;
+    --gold-light: #FFE8AC;
+    --blue: #5B9DFF;
+    --bg: #080D19;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    background:
+        radial-gradient(circle at 50% 0%, #243653 0%, transparent 45%),
+        radial-gradient(circle at 100% 100%, #172B48 0%, transparent 40%),
+        #080D19;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 14px;
+    font-family: 'Inter', sans-serif;
+    color: white;
+    overflow-x: hidden;
+}
+
+.card {
+    width: 100%;
+    max-width: 405px;
+    position: relative;
+    overflow: hidden;
+
+    background: linear-gradient(
+        155deg,
+        rgba(30,43,65,0.98),
+        rgba(9,15,28,0.99)
+    );
+
+    border: 1px solid rgba(233,199,123,0.45);
+    border-radius: 25px;
+
+    padding: 23px 19px 16px;
+
+    box-shadow:
+        0 20px 65px rgba(0,0,0,0.65),
+        0 0 35px rgba(233,199,123,0.08);
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15%;
+    width: 70%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #FFE8AC,
+        transparent
+    );
+}
+
+.top-label {
+    text-align: center;
+    font-size: 9px;
+    letter-spacing: 4px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 17px;
+}
+
+.logo-box {
+    width: 106px;
+    height: 106px;
+    margin: 0 auto 13px;
+
+    border-radius: 50%;
+    padding: 4px;
+
+    background: linear-gradient(
+        135deg,
+        #FFF0C1,
+        #A77A35,
+        #E9C77B
+    );
+
+    box-shadow:
+        0 0 25px rgba(233,199,123,0.25);
+}
+
+.logo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    background: #101827;
+}
+
+.name {
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(23px, 7vw, 31px);
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    background: linear-gradient(
+        90deg,
+        #C99C4D,
+        #FFF0C1,
+        #D6AA5A
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.subtitle {
+    text-align: center;
+    margin-top: 7px;
+    font-size: 9px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    color: #9DB5D4;
+}
+
+.divider {
+    width: 75%;
+    height: 1px;
+    margin: 19px auto;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold),
+        transparent
+    );
+}
+
+.description {
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #C5D0E0;
+    padding: 0 7px;
+}
+
+.badges {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 21px;
+}
+
+.badge {
+    position: relative;
+    padding: 12px 9px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(233,199,123,0.12),
+        rgba(70,112,170,0.08)
+    );
+
+    border: 1px solid rgba(233,199,123,0.23);
+    border-radius: 12px;
+
+    text-align: center;
+}
+
+.badge-icon {
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.badge-title {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--gold-light);
+    letter-spacing: 0.5px;
+}
+
+.badge-desc {
+    font-size: 8px;
+    color: #9DAFC7;
+    margin-top: 4px;
+}
+
+.join-btn {
+    width: 100%;
+    border: none;
+    outline: none;
+
+    margin-top: 22px;
+    padding: 17px 12px;
+
+    border-radius: 13px;
+
+    background: linear-gradient(
+        105deg,
+        #A87931,
+        #FFE5A0,
+        #D1A34F
+    );
+
+    color: #111827;
+
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 22px rgba(233,199,123,0.23);
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.join-btn:active {
+    transform: scale(0.97);
+}
+
+.join-btn:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.button-sub {
+    text-align: center;
+    color: #899AB3;
+    font-size: 9px;
+    margin-top: 10px;
+    letter-spacing: 0.5px;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 13px;
+
+    border-top: 1px solid rgba(255,255,255,0.08);
+
+    color: #78869B;
+    font-size: 9px;
+}
+
+.footer span {
+    color: var(--gold);
+    font-weight: 800;
+}
+
+@media(max-height: 700px) {
+    .card {
+        padding-top: 15px;
+        padding-bottom: 12px;
+    }
+
+    .top-label {
+        margin-bottom: 10px;
+    }
+
+    .logo-box {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 9px;
+    }
+
+    .divider {
+        margin: 12px auto;
+    }
+
+    .badges {
+        margin-top: 14px;
+    }
+
+    .badge {
+        padding: 9px;
+    }
+
+    .join-btn {
+        margin-top: 15px;
+        padding: 14px;
+    }
+
+    .footer {
+        margin-top: 13px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+    <div class="top-label">
+        ✦ EXCLUSIVE CRICKET COMMUNITY ✦
+    </div>
+
+    <div class="logo-box">
+        <img
+            src="logo.png"
+            alt="Viraj Khanna Logo"
+        >
+    </div>
+
+    <h1 class="name">
+        VIRAJ KHANNA
+    </h1>
+
+    <div class="subtitle">
+        CRICKET ANALYSIS • MATCH INSIGHTS
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="description">
+        Explore cricket through structured match analysis,
+        game insights and dedicated sports discussions.
+        Join our community and stay connected.
+    </p>
+
+    <section class="badges">
+
+        <div class="badge">
+            <div class="badge-icon">🏏</div>
+            <div class="badge-title">MATCH INSIGHTS</div>
+            <div class="badge-desc">Detailed Game Analysis</div>
+        </div>
+
+        <div class="badge">
+            <div class="badge-icon">📊</div>
+            <div class="badge-title">DATA FOCUS</div>
+            <div class="badge-desc">Statistical Observations</div>
+        </div>
+
+        <div class="badge">
+            <div class="badge-icon">👑</div>
+            <div class="badge-title">EXCLUSIVE COMMUNITY</div>
+            <div class="badge-desc">Connect With Members</div>
+        </div>
+
+        <div class="badge">
+            <div class="badge-icon">⚡</div>
+            <div class="badge-title">GAME UPDATES</div>
+            <div class="badge-desc">Cricket Discussions</div>
+        </div>
+
+    </section>
+
+    <button
+        class="join-btn"
+        id="joinButton"
+        type="button"
+    >
+        ✦ JOIN TELEGRAM COMMUNITY ✦
+    </button>
+
+    <div class="button-sub">
+        TAP ABOVE TO EXPLORE THE COMMUNITY
+    </div>
+
+    <footer class="footer">
+        Ads managed by <span>Mahadev Growth Studio</span>
+        <br><br>
+        © 2027 VIRAJ KHANNA
+    </footer>
+
+</main>
+
+<script>
+
+/* =================================
+   BASIC CLICK QUALITY PROTECTION
+================================= */
+
+(function() {
+
+    const button = document.getElementById("joinButton");
+
+    const telegramLink =
+        "https://t.me/+QnURVS5oZu9iNmI1";
+
+    let lastClick = 0;
+    let clickLocked = false;
+
+    button.addEventListener("click", function(event) {
+
+        event.preventDefault();
+
+        const now = Date.now();
+
+        // Prevent repeated rapid clicks
+        if (clickLocked || now - lastClick < 2000) {
+            return;
+        }
+
+        // Basic automation signal check
+        if (navigator.webdriver === true) {
+            return;
+        }
+
+        // Require a genuine recent user interaction
+        if (!navigator.userActivation ||
+            !navigator.userActivation.isActive) {
+            return;
+        }
+
+        lastClick = now;
+        clickLocked = true;
+
+        button.disabled = true;
+        button.textContent = "OPENING TELEGRAM...";
+
+        // Open Telegram in a new tab
+        const newTab = window.open(
+            telegramLink,
+            "_blank",
+            "noopener,noreferrer"
+        );
+
+        if (!newTab) {
+            button.disabled = false;
+            button.textContent = "✦ JOIN TELEGRAM COMMUNITY ✦";
+            clickLocked = false;
+            return;
+        }
+
+        setTimeout(function() {
+            button.disabled = false;
+            button.textContent = "✦ JOIN TELEGRAM COMMUNITY ✦";
+            clickLocked = false;
+        }, 2500);
+
+    });
+
+})();
+
+</script>
+
+</body>
+</html>
